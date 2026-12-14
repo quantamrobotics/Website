@@ -1,0 +1,232 @@
+:root {
+    --bg-1: linear-gradient(180deg, #071025 0%, #081126 100%);
+    --glass: rgba(255, 255, 255, 0.04);
+    --glass-strong: rgba(255, 255, 255, 0.06);
+    --accent: #7dd3fc;
+}
+
+.contacts-page {
+    min-height: 100vh;
+    background: radial-gradient(900px 300px at 10% 20%, rgba(61, 153, 255, 0.04), transparent), var(--bg-1);
+    color: #e6eef6;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+}
+
+.contacts-hero {
+    padding: 56px 20px 18px;
+    display: flex;
+    justify-content: center
+}
+
+.contacts-hero-glass {
+    max-width: 1140px;
+    width: 100%;
+    padding: 28px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border: 1px solid var(--glass-strong);
+    box-shadow: 0 12px 40px rgba(2, 6, 23, 0.6);
+    backdrop-filter: blur(10px) saturate(120%);
+}
+
+.contacts-title {
+    margin: 0 0 6px 0;
+    font-size: 32px;
+    color: var(--accent)
+}
+
+.contacts-sub {
+    margin: 0;
+    color: #d6ecfb
+}
+
+.contacts-content {
+    padding: 36px 20px 60px
+}
+
+.contacts-grid {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px
+}
+
+.contacts-card {
+    padding: 18px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    box-shadow: 0 8px 28px rgba(2, 6, 23, 0.55);
+}
+
+.contacts-form-card h2 {
+    margin-top: 0
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 90%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.02);
+    color: #e6eef6;
+    resize: vertical
+}
+
+.contact-form input,
+.contact-form textarea {
+    font-size: 15px
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: rgba(230, 238, 246, 0.6)
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center
+}
+
+.contacts-cta {
+    background: linear-gradient(90deg, #7dd3fc, #38bdf8);
+    color: #04202a;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer
+}
+
+.contacts-secondary {
+    color: #cfefff;
+    text-decoration: none;
+    font-size: 14px
+}
+
+.contacts-info h3 {
+    margin-top: 0
+}
+
+.info-item {
+    color: #cfefff;
+    margin: 8px 0
+}
+
+.info-item a {
+    color: #cfefff;
+    text-decoration: none
+}
+
+.map-wrap {
+    margin-top: 16px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.03)
+}
+
+.map-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.visually-hidden {
+    position: absolute !important;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap
+}
+
+@media (max-width: 980px) {
+    .contacts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contacts-hero-glass {
+        padding: 20px
+    }
+
+    .contacts-title {
+        font-size: 26px
+    }
+}
+
+@media (max-width: 520px) {
+    .contacts-hero {
+        padding: 36px 12px 8px
+    }
+
+    .contacts-content {
+        padding: 20px 12px 40px
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch
+    }
+
+    .contacts-cta {
+        width: 100%
+    }
+
+    /* .contacts-page{
+        text-align: center;
+    } */
+}
+
+/* Extra responsive polish */
+@media (max-width: 1200px) {
+    .contacts-grid {
+        grid-template-columns: 1.5fr 1fr;
+        gap: 18px
+    }
+
+    .contacts-hero-glass {
+        padding: 24px
+    }
+}
+
+@media (max-width: 860px) {
+    .contacts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .map-placeholder {
+        aspect-ratio: 4/3
+    }
+
+    .contacts-hero {
+        padding: 48px 16px 12px
+    }
+}
+
+@media (max-width: 520px) {
+
+    .contact-form input,
+    .contact-form textarea {
+        font-size: 16px
+    }
+
+    .contacts-secondary {
+        display: inline-block;
+        margin-top: 6px
+    }
+
+    .map-placeholder {
+        padding: 12px;
+        font-size: 14px
+    }
+}

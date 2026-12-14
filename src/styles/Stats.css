@@ -1,0 +1,128 @@
+:root {
+  --accent-blue: #007bff;
+  --panel: #0b0d12;
+  --muted: #a0a0a0;
+  --card: #0f1116;
+  --glass: rgba(255, 255, 255, 0.03);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: radial-gradient(circle at 20% 50%, #101420 0%, #05060a 100%);
+  padding: 40px 10%;
+  border-top: 1px solid rgba(0, 123, 255, 0.3);
+  border-bottom: 1px solid rgba(0, 123, 255, 0.3);
+  gap: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.stats-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(0, 123, 255, 0.05) 1px, transparent 6px),
+    linear-gradient(90deg, rgba(0, 123, 255, 0.05) 1px, transparent 6px);
+  background-size: 50px 50px;
+}
+
+.stat-item {
+  padding: 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  transition: 0.3s;
+}
+
+.stat-item:hover {
+  background: rgba(0, 123, 255, 0.05);
+}
+
+.stat-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-blue);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent-blue);
+}
+
+.label {
+  font-family: 'Courier New', monospace;
+  font-size: 0.7rem;
+  color: var(--accent-blue);
+  letter-spacing: 1px;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  color: white;
+  margin: 0;
+  font-weight: 700;
+}
+
+.stat-item p {
+  color: #666;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+
+/* Responsive Stats */
+@media (max-width: 992px) {
+  .stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+    flex-direction: column;
+    text-align: center;
+    padding-top: 50px;
+    height: auto;
+  }
+}
+
+@media (max-width: 576px) {
+  .stats-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-item {
+    border-left: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Base state: Hidden and slightly shifted down */
+/* .reveal {
+  position: relative;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+} */
+
+/* Active state: Visible and in position */
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Optional: Add a slight delay for a "staggered" look on the stats */
+.stat-item:nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+.stat-item:nth-child(3) {
+  transition-delay: 0.2s;
+}
+
+.stat-item:nth-child(4) {
+  transition-delay: 0.3s;
+}

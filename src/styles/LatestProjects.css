@@ -1,0 +1,174 @@
+.latest-projects {
+  padding: 48px 16px;
+  background: radial-gradient(circle at 20% 50%, #101420 0%, #05060a 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: white;
+  flex-direction: column;
+  text-align: center;
+  padding-top: 50px;
+  height: auto;
+}
+
+.latest-projects::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(0, 123, 255, 0.05) 1px, transparent 6px),
+    linear-gradient(90deg, rgba(0, 123, 255, 0.05) 1px, transparent 6px);
+  background-size: 50px 50px;
+}
+
+.latest-projects .container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.lp-title {
+  color: white !important;
+  margin: 0 0 6px 0;
+  font-size: 1.6rem;
+  z-index: 200;
+}
+
+.lp-sub {
+  margin: 0 0 24px 0;
+  color: #666 !important;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.project-card {
+  background: var(--bg);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow: 0 6px 18px rgba(20, 20, 20, 0.06);
+  padding: 18px;
+  border-radius: 12px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 360px;
+  position: relative;
+  overflow: visible;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 123, 255, 0.08);
+}
+
+.project-card .thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(135deg, #0b1220, #071025);
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card .thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumb-fallback {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1b2430, #0f1724);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumb-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.0) 40%, rgba(2, 6, 23, 0.55) 100%);
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(2, 6, 23, 0.7);
+}
+
+.thumb-overlay h4 {
+  margin: 0 0 6px 0;
+  font-size: 1.03rem;
+}
+
+.thumb-overlay p {
+  margin: 0 0 8px 0;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.885);
+}
+
+.glow-orb {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(125, 211, 252, 0.9), rgba(125, 211, 252, 0.12));
+  filter: blur(6px);
+}
+
+.card-body {
+  padding: 12px 14px;
+  flex: 0 0 auto;
+}
+
+.card-body h4 {
+  color: white;
+  margin: 0 0 6px 0;
+  font-size: 1.05rem;
+}
+
+.card-body p {
+  margin: 0 0 12px 0;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.lp-btn {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--accent-blue);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(0, 123, 255, 0.12);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 992px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .latest-projects {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 50px;
+    height: auto;
+  }
+}
+
+@media (max-width: 576px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .latest-projects {
+    padding: 32px 12px;
+  }
+}

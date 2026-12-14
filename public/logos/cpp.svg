@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="20" fill="#2b9db3"/>
+  <circle cx="64" cy="64" r="26" fill="#9be7ff"/>
+  <text x="64" y="72" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#012b33" text-anchor="middle">C++ / C#</text>
+</svg>

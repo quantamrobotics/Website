@@ -1,0 +1,469 @@
+:root {
+	--bg: #0f1724;
+	--glass: rgba(255, 255, 255, 0.06);
+	--glass-2: rgba(255, 255, 255, 0.08);
+	--accent: #6ee7b7;
+	--muted: rgba(255, 255, 255, 0.7);
+	--card-radius: 14px;
+}
+
+body .services-page {
+	background: linear-gradient(180deg, rgba(15, 23, 36, 1) 0%, rgba(7, 10, 20, 1) 100%);
+	color: #e6eef8;
+	min-height: 100vh;
+	font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+.services-hero {
+	padding: 64px 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(120deg, rgba(110, 231, 183, 0.06), rgba(99, 102, 241, 0.03));
+}
+
+.services-hero-inner {
+	max-width: 1100px;
+	text-align: center;
+	backdrop-filter: blur(6px) saturate(120%);
+	-webkit-backdrop-filter: blur(6px) saturate(120%);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+	border: 1px solid rgba(255, 255, 255, 0.04);
+	padding: 36px;
+	border-radius: var(--card-radius);
+}
+
+.services-hero h1 {
+	font-size: clamp(1.6rem, 3vw, 2.4rem);
+	margin: 0 0 8px
+}
+
+.services-hero p {
+	color: var(--muted);
+	margin: 0
+}
+
+.courses-section {
+	padding: 48px 20px;
+	max-width: 1200px;
+	margin: 0 auto
+}
+
+.courses-section h2 {
+	margin: 0 0 18px;
+	font-size: 1.6rem
+}
+
+.courses-grid {
+	display: grid;
+	gap: 18px;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.course-card {
+	background: var(--glass);
+	border-radius: 12px;
+	padding: 18px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	border: 1px solid rgba(255, 255, 255, 0.04);
+	box-shadow: 0 6px 20px rgba(2, 6, 23, 0.6);
+	transition: transform .22s ease, box-shadow .22s ease;
+	backdrop-filter: blur(8px);
+}
+
+.course-card:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 14px 36px rgba(2, 6, 23, 0.7)
+}
+
+.course-card-top {
+	display: flex;
+	gap: 12px;
+	align-items: center
+}
+
+.course-icon {
+	width: 56px;
+	height: 56px;
+	border-radius: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+	border: 1px solid rgba(255, 255, 255, 0.03);
+	font-size: 24px;
+	color: var(--accent);
+	overflow: hidden
+}
+
+.course-logo {
+	width: 44px;
+	height: 44px;
+	object-fit: contain
+}
+
+.course-meta h3 {
+	margin: 0;
+	font-size: 1.05rem
+}
+
+.course-cost {
+	font-weight: 700;
+	color: var(--accent);
+	font-size: 0.95rem
+}
+
+.course-desc {
+	color: var(--muted);
+	margin: 12px 0 14px;
+	flex: 1
+}
+
+.course-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between
+}
+
+.course-duration {
+	font-size: 0.9rem;
+	color: var(--muted)
+}
+
+.enroll-btn {
+	background: linear-gradient(90deg, var(--accent), #60a5fa);
+	color: #062424;
+	padding: 8px 12px;
+	border-radius: 10px;
+	text-decoration: none;
+	font-weight: 600
+}
+
+.team-section {
+	padding: 48px 20px;
+	max-width: 1100px;
+	margin: 0 auto
+}
+
+.team-section h2 {
+	margin: 0 0 6px
+}
+
+.team-section .lead {
+	color: var(--muted);
+	margin: 8px 0 18px
+}
+
+.team-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 18px
+}
+
+.team-card {
+	background: var(--glass-2);
+	border-radius: 12px;
+	padding: 14px;
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	border: 1px solid rgba(255, 255, 255, 0.03)
+}
+
+.team-card img {
+	width: 64px;
+	height: 64px;
+	border-radius: 12px;
+	object-fit: cover
+}
+
+.team-info strong {
+	display: block
+}
+
+.team-school {
+	display: block;
+	color: var(--muted);
+	font-size: 0.9rem
+}
+
+/* Contact footer spacing fix so it sits comfortable */
+.qb-footer {
+	margin-top: 48px
+}
+
+/* Responsive tweaks */
+@media (max-width:720px) {
+	.services-hero {
+		padding: 36px 12px
+	}
+
+	.services-hero-inner {
+		padding: 20px
+	}
+
+	.course-icon {
+		width: 48px;
+		height: 48px
+	}
+
+	.team-card img {
+		width: 56px;
+		height: 56px
+	}
+}
+
+@media (max-width:420px) {
+	.services-hero {
+		padding: 28px 10px
+	}
+
+	.courses-section {
+		padding: 28px 10px
+	}
+
+	.team-section {
+		padding: 28px 10px
+	}
+
+	.enroll-btn {
+		padding: 6px 8px
+	}
+}
+
+:root {
+	--bg: #0f1724;
+	--glass: rgba(255, 255, 255, 0.06);
+	--glass-2: rgba(255, 255, 255, 0.08);
+	--accent: #6ee7b7;
+	--muted: rgba(255, 255, 255, 0.7);
+	--card-radius: 14px;
+}
+
+body .services-page {
+	background: linear-gradient(180deg, rgba(15, 23, 36, 1) 0%, rgba(7, 10, 20, 1) 100%);
+	color: #e6eef8;
+	min-height: 100vh;
+	font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+.services-hero {
+	padding: 64px 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(120deg, rgba(110, 231, 183, 0.06), rgba(99, 102, 241, 0.03));
+}
+
+.services-hero-inner {
+	max-width: 1100px;
+	text-align: center;
+	backdrop-filter: blur(6px) saturate(120%);
+	-webkit-backdrop-filter: blur(6px) saturate(120%);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+	border: 1px solid rgba(255, 255, 255, 0.04);
+	padding: 36px;
+	border-radius: var(--card-radius);
+}
+
+.services-hero h1 {
+	font-size: clamp(1.6rem, 3vw, 2.4rem);
+	margin: 0 0 8px
+}
+
+.services-hero p {
+	color: var(--muted);
+	margin: 0
+}
+
+.courses-section {
+	padding: 48px 20px;
+	max-width: 1200px;
+	margin: 0 auto
+}
+
+.courses-section h2 {
+	margin: 0 0 18px;
+	font-size: 1.6rem
+}
+
+.courses-grid {
+	display: grid;
+	gap: 18px;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.course-card {
+	background: var(--glass);
+	border-radius: 12px;
+	padding: 18px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	border: 1px solid rgba(255, 255, 255, 0.04);
+	box-shadow: 0 6px 20px rgba(2, 6, 23, 0.6);
+	transition: transform .22s ease, box-shadow .22s ease;
+	backdrop-filter: blur(8px);
+}
+
+.course-card:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 14px 36px rgba(2, 6, 23, 0.7)
+}
+
+.course-card-top {
+	display: flex;
+	gap: 12px;
+	align-items: center
+}
+
+.course-icon {
+	width: 56px;
+	height: 56px;
+	border-radius: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+	border: 1px solid rgba(255, 255, 255, 0.03);
+	font-size: 24px;
+	color: var(--accent);
+	overflow: hidden
+}
+
+.course-logo {
+	width: 44px;
+	height: 44px;
+	object-fit: contain
+}
+
+.course-meta h3 {
+	margin: 0;
+	font-size: 1.05rem
+}
+
+.course-cost {
+	font-weight: 700;
+	color: var(--accent);
+	font-size: 0.95rem
+}
+
+.course-desc {
+	color: var(--muted);
+	margin: 12px 0 14px;
+	flex: 1
+}
+
+.course-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between
+}
+
+.course-duration {
+	font-size: 0.9rem;
+	color: var(--muted)
+}
+
+.enroll-btn {
+	background: linear-gradient(90deg, var(--accent), #60a5fa);
+	color: #062424;
+	padding: 8px 12px;
+	border-radius: 10px;
+	text-decoration: none;
+	font-weight: 600
+}
+
+.team-section {
+	padding: 48px 20px;
+	max-width: 1100px;
+	margin: 0 auto
+}
+
+.team-section h2 {
+	margin: 0 0 6px
+}
+
+.team-section .lead {
+	color: var(--muted);
+	margin: 8px 0 18px
+}
+
+.team-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 18px
+}
+
+.team-card {
+	background: var(--glass-2);
+	border-radius: 12px;
+	padding: 14px;
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	border: 1px solid rgba(255, 255, 255, 0.03)
+}
+
+.team-card img {
+	width: 64px;
+	height: 64px;
+	border-radius: 12px;
+	object-fit: cover
+}
+
+.team-info strong {
+	display: block
+}
+
+.team-school {
+	display: block;
+	color: var(--muted);
+	font-size: 0.9rem
+}
+
+/* Contact footer spacing fix so it sits comfortable */
+.qb-footer {
+	margin-top: 48px
+}
+
+/* Responsive tweaks */
+@media (max-width:720px) {
+	.services-hero {
+		padding: 36px 12px
+	}
+
+	.services-hero-inner {
+		padding: 20px
+	}
+
+	.course-icon {
+		width: 48px;
+		height: 48px
+	}
+
+	.team-card img {
+		width: 56px;
+		height: 56px
+	}
+}
+
+@media (max-width:420px) {
+	.services-hero {
+		padding: 28px 10px
+	}
+
+	.courses-section {
+		padding: 28px 10px
+	}
+
+	.team-section {
+		padding: 28px 10px
+	}
+
+	.enroll-btn {
+		padding: 6px 8px
+	}
+}

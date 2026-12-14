@@ -1,0 +1,182 @@
+:root {
+  --bg-dark: #0a0b10;
+  --accent-blue: #48bad2;
+  --text-white: #ffffff;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background: var(--bg-dark);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  color: var(--text-white);
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--text-white);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: 0.3s;
+  position: relative;
+  padding: 5px 0;
+}
+
+/* The "Cool" Hover Effect */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--accent-blue);
+  box-shadow: 0 0 10px var(--accent-blue);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Merch Button Styling */
+.merch-btn {
+  background: transparent;
+  border: 1px solid var(--accent-blue);
+  padding: 8px 20px !important;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 0 var(--accent-blue);
+}
+
+.merch-btn:hover {
+  background: var(--accent-blue);
+  color: white !important;
+  box-shadow: 0 0 15px var(--accent-blue);
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: var(--text-white);
+  margin: 4px 0;
+  transition: 0.4s;
+}
+
+/* Animate hamburger */
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* MOBILE STYLES */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: var(--bg-dark);
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    gap: 1.5rem;
+    padding: 2rem 0;
+    transform: translateY(-150%);
+    transition: transform 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  }
+
+  .nav-links.active {
+    transform: translateY(0);
+  }
+
+  .nav-links li {
+    width: 100%;
+  }
+
+  .merch-btn {
+    width: fit-content;
+    margin: auto;
+  }
+}
+
+/* ACTIVE NAV LINK */
+.active-link {
+  color: var(--text-white);
+}
+
+.nav-links a.active-link::after {
+  width: 100%;
+}
+
+/* Active merch button */
+.active-merch {
+  background: var(--accent-blue);
+  box-shadow: 0 0 15px var(--accent-blue);
+}
+
+/* NAVBAR SCROLL EFFECT */
+.navbar {
+  transition: padding 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar-scrolled {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  box-shadow: 0 0 18px rgba(0, 123, 255, 0.45);
+}
+
+.logo-img {
+  height: 60px;
+  width: auto;
+  display: block;
+}
